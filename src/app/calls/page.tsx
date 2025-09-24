@@ -47,6 +47,12 @@ export default function CallsPage() {
 
   const handleSave = async () => {
     if (selectedCallId && editingCall) {
+      // Validate that either human score or human notes is provided
+      if (!editingCall.qaScoreHuman && !editingCall.qaNotesHuman) {
+        setError('Please provide either a human score or human notes to evaluate the call')
+        return
+      }
+
       // Validate human score is within 0-10 range
       if (editingCall.qaScoreHuman !== undefined && (editingCall.qaScoreHuman < 0 || editingCall.qaScoreHuman > 10)) {
         setError('Human score must be between 0 and 10')
@@ -298,7 +304,7 @@ export default function CallsPage() {
                   </div>
                   <div className="flex items-center justify-between">
                     <div>
-                      <p className="text-sm font-medium">LLM Score</p>
+                      <p className="text-sm font-medium">LLM Score (not implemented yet)</p>
                       <p className="text-sm text-muted-foreground">{formatScore(selectedCall.qaScoreLlm)}</p>
                     </div>
                     {!selectedCall.qaScoreLlm && selectedCall.summaryText && (
@@ -306,7 +312,7 @@ export default function CallsPage() {
                         size="sm"
                         variant="outline"
                         onClick={() => evaluateWithLlm(selectedCall.id)}
-                        disabled={evaluatingCalls.has(selectedCall.id)}
+                        disabled
                         className="flex items-center gap-2"
                       >
                         {evaluatingCalls.has(selectedCall.id) ? (
@@ -349,7 +355,7 @@ export default function CallsPage() {
                   {/* Save Button */}
                   <Button
                     onClick={handleSave}
-                    disabled={isSaving}
+                    disabled={isSaving || (!editingCall.qaScoreHuman && !editingCall.qaNotesHuman)}
                     className="w-full flex items-center gap-2"
                   >
                     {isSaving ? (
@@ -442,7 +448,7 @@ export default function CallsPage() {
                       {call.outcome || 'N/A'}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                      {call.qaScoreHuman !== undefined ? `${call.qaScoreHuman}/10` : 'N/A'}
+                      {(call.qaScoreHuman !== undefined && call.qaScoreHuman !== null) ? `${call.qaScoreHuman}/10` : 'N/A'}
                     </td>
                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                       {formatScore(call.qaScoreLlm)}

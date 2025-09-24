@@ -21,6 +21,7 @@ export interface CallPersistenceDto {
   qa_notes_human?: string
   qa_score_llm?: number
   qa_notes_llm?: string
+  evaluation_date?: string // ISO string
   summary_text?: string
   transcript_text?: string
   metadata?: string // JSON string
@@ -58,6 +59,7 @@ export class CallMappers {
       qa_notes_human: domain.qaNotesHuman,
       qa_score_llm: domain.qaScoreLlm,
       qa_notes_llm: domain.qaNotesLlm,
+      evaluation_date: domain.evaluationDate?.toISOString(),
       summary_text: domain.summaryText,
       transcript_text: domain.transcriptText,
       metadata: domain.metadata ? JSON.stringify(domain.metadata) : undefined,
@@ -84,6 +86,7 @@ export class CallMappers {
       qaNotesHuman: persistence.qa_notes_human,
       qaScoreLlm: persistence.qa_score_llm,
       qaNotesLlm: persistence.qa_notes_llm,
+      evaluationDate: persistence.evaluation_date ? new Date(persistence.evaluation_date) : undefined,
       summaryText: persistence.summary_text,
       transcriptText: persistence.transcript_text,
       metadata: persistence.metadata ? JSON.parse(persistence.metadata) : undefined,
