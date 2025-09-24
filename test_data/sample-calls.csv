@@ -1,0 +1,3 @@
+call_id,type,ended_reason,assistant,customer_phone_number,customer_name,insurance,dob,call_reason,call_start_time,duration,call_ended_time,summary
+TEST001,inbound,customer-ended-call,John Doe,555-1234,Jane Smith,Blue Cross,1990-01-01,New Client,2024-01-01T10:00:00Z,120,2024-01-01T10:02:00Z,This is a test call summary
+TEST002,inbound,assistant-forwarded-call,Jane Smith,555-5678,Bob Johnson,Medicare,1985-05-15,Follow-up,2024-01-01T11:00:00Z,180,2024-01-01T11:03:00Z,Another test call summary
