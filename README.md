@@ -16,8 +16,7 @@ A Next.js application for evaluating and analyzing call quality using AI, built 
   - `usecases/` - ImportCsvUseCase, ListCallsUseCase
 
 - **`server/data/`** - External system implementations
-  - `datasources/` - InMemoryDb (MVP), future Prisma client
-  - `repositories/` - InMemoryCallRepository, future PrismaCallRepository
+  - `repositories/` - JsonFileCallRepository, SupabaseCallRepository
   - `services/` - MockLlmJudgeService, future OpenAI/Anthropic service
   - `mappers/` - Domain ↔ persistence DTOs
 

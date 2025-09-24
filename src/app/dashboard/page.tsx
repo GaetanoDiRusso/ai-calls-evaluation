@@ -8,7 +8,7 @@
 import { useDashboardViewModel } from './viewmodel'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
-import { BarChart3, TrendingUp, Users, Clock, Target, CheckCircle, XCircle, AlertCircle, Calendar, Award, Activity, ChevronDown } from 'lucide-react'
+import { BarChart3, TrendingUp, Users, Target, CheckCircle, XCircle, AlertCircle, ChevronDown } from 'lucide-react'
 
 export default function DashboardPage() {
   const { stats, isLoading, error, refreshStats, timePeriod, setTimePeriod } = useDashboardViewModel()
@@ -228,7 +228,7 @@ export default function DashboardPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {stats.agentPerformance.slice(0, 10).map((agent, index) => (
+                    {stats.agentPerformance.slice(0, 10).map((agent) => (
                       <tr key={agent.agent} className="border-b">
                         <td className="py-2 font-medium">{agent.agent}</td>
                         <td className="text-right py-2">{agent.totalCalls}</td>

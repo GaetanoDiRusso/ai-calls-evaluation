@@ -4,7 +4,7 @@
  * Uses clean architecture with controllers and use cases
  */
 
-import { NextRequest, NextResponse } from 'next/server'
+import { NextRequest } from 'next/server'
 import { Container } from '@/server/config/container'
 
 export async function GET(

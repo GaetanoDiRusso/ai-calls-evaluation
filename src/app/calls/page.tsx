@@ -10,7 +10,7 @@ import { useCallsViewModel } from './viewmodel'
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import { formatDate, formatDuration, formatScore } from '@/lib/format'
-import { Bot, Loader2, ChevronLeft, ChevronRight, Save, Search, Filter, X } from 'lucide-react'
+import { Bot, Loader2, ChevronLeft, ChevronRight, Save, Search, X } from 'lucide-react'
 
 export default function CallsPage() {
   const { 

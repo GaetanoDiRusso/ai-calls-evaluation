@@ -10,7 +10,8 @@ import { DomainError } from '../../../domain/errors/DomainError'
 export class DeleteAllCallsController {
   constructor(private readonly deleteAllCallsUseCase: DeleteAllCallsUseCase) {}
 
-  async handle(request: NextRequest): Promise<NextResponse> {
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars, no-unused-vars
+  async handle(_request: NextRequest): Promise<NextResponse> {
     try {
       // TODO/IMPROVEMENTS: Add authentication and authorization checks
       // TODO/IMPROVEMENTS: Add audit logging for delete operations

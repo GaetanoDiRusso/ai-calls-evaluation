@@ -113,7 +113,8 @@ export default function ImportPage() {
                   <tbody>
                     {previewData.slice(0, 20).map((row, index) => (
                       <tr key={index} className="border-b">
-                        {Object.entries(row).map(([key, value], cellIndex) => (
+                        {/* eslint-disable-next-line @typescript-eslint/no-unused-vars, no-unused-vars */}
+                        {Object.entries(row).map(([_key, value], cellIndex) => (
                           <td key={cellIndex} className="p-2 text-muted-foreground">
                             {String(value).length > 30 
                               ? `${String(value).substring(0, 30)}...` 

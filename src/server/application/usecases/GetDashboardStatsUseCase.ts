@@ -198,33 +198,27 @@ export class GetDashboardStatsUseCase {
     // Time-based metrics based on selected period with smart grouping
     const now = new Date()
     let daysBack: number
-    let periodLabel: string
     let groupBy: 'day' | 'week' | 'month'
     
     switch (timePeriod) {
       case '30days':
         daysBack = 30
-        periodLabel = 'Last 30 Days'
         groupBy = 'day'
         break
       case '3months':
         daysBack = 90
-        periodLabel = 'Last 3 Months'
         groupBy = 'week'
         break
       case '6months':
         daysBack = 180
-        periodLabel = 'Last 6 Months'
         groupBy = 'week'
         break
       case '1year':
         daysBack = 365
-        periodLabel = 'Last Year'
         groupBy = 'month'
         break
       default:
         daysBack = 30
-        periodLabel = 'Last 30 Days'
         groupBy = 'day'
     }
     

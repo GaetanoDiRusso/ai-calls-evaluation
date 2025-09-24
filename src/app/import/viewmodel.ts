@@ -56,6 +56,7 @@ export function useImportViewModel() {
       return records.map(record => {
         const filteredRecord: Record<string, any> = {}
         targetColumns.forEach(column => {
+          // eslint-disable-next-line no-prototype-builtins
           if (record.hasOwnProperty(column)) {
             filteredRecord[column] = record[column] || ''
           }

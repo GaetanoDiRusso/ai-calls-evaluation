@@ -5,7 +5,6 @@
 
 import { CallRepository } from '@/server/domain/repositories/CallRepository'
 import { Call } from '@/server/domain/models/Call'
-import { DomainError } from '@/server/domain/errors/DomainError'
 
 export interface UpdateCallEvaluationRequest {
   callId: string

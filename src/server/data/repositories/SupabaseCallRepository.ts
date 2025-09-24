@@ -175,7 +175,6 @@ export class SupabaseCallRepository implements CallRepository {
 
       const calls = data ? CallMappers.toDomainArray(data) : []
       const total = count || 0
-      const limit = filters?.limit || 50
       const offset = filters?.offset || 0
       const hasMore = offset + calls.length < total
 
